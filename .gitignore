@@ -1,0 +1,4 @@
+# Your personal criteria: never commit this. criteria.example.json shows the format.
+criteria.json
+.claude/
+node_modules/

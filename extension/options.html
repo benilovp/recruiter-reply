@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Recruiter Reply settings</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 620px; margin: 32px auto; padding: 0 16px; }
+  label { display: block; margin: 16px 0 4px; font-weight: 600; }
+  textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 6px 8px; }
+  textarea { height: 84px; }
+  button { font: inherit; padding: 6px 16px; margin: 20px 12px 0 0; }
+</style>
+<h1>Recruiter Reply</h1>
+<form>
+  <p>Your salary and work mode criteria are in criteria.json. Replies can use {greeting}, {thanks} and {missing}.</p>
+  <label for="askTemplate">When details are missing</label>
+  <textarea id="askTemplate" required></textarea>
+  <label for="chatTemplate">When everything fits</label>
+  <textarea id="chatTemplate" required></textarea>
+  <label for="declineSalaryTemplate">When the salary is too low</label>
+  <textarea id="declineSalaryTemplate" required></textarea>
+  <label for="declineOfficeTemplate">When it's fully in office</label>
+  <textarea id="declineOfficeTemplate" required></textarea>
+  <button>Save</button><span id="status" role="status"></span>
+</form>
+<script src="rules.js"></script>
+<script src="options.js"></script>
+</html>

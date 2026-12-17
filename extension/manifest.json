@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Recruiter Reply",
+  "version": "1.0.0",
+  "description": "Drafts replies to recruiters on LinkedIn. You press Send.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvmo1ylX96qnkLIRFy8E/RnGPs4i7zI0v4wmnC3OnzoX0h8S+mdKZSd36mQq5M0JdJd0sidEuq89d3Ag7JcBiWIROs6lQUdbqz/HJdg+q/wy/noFocZfVd8I5F9CNkYnxLLZVjm82X78L1Qnm9XpHpe0QbOXC7AylPsc4jQK8eZr3JjFphRkDIdbytT456PTgPmszslQ3F4KiU7cXwaDkF9gZJr89HYmsEUl4UEOFnTJeZKjY/I3iC5/OWGtbPgvbgB112AXbV9bdJn9wbs9728jB1KjSKizkBvwIIq3DIBu8zVelyjDgsS7qUrPxVI94xQZtyT97y2qgq+KGJ8UZzwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "scripting",
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Draft a reply to this recruiter"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+R"
+      }
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

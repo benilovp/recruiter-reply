@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Mock LinkedIn messages</title>
+<style>body{font:15px system-ui;margin:24px;max-width:560px}.msg-form__contenteditable{border:1px solid #999;min-height:60px;padding:8px;margin-top:12px}.msg-s-event-listitem{margin:10px 0}</style>
+<div id="slot"></div>
+<script>
+// Runs the extension's real background.js and page.js with a fake chrome API and fixed Claude facts.
+let click, port;
+window.facts = {};
+window.importScripts = () => {};
+window.chrome = {
+  scripting: { executeScript: async ({ func, args }) => (func ? [{ frameId: 0, result: func(...args) }] : [{}]) },
+  runtime: { connectNative: () => ({ onMessage: { addListener: (f) => (port = f) }, onDisconnect: { addListener() {} }, disconnect() {},
+    postMessage(m) { window.sent = m; setTimeout(() => { window.midway?.(); port(window.reply || { facts: window.facts, criteria: { currency: "", minSalary: { remote: 100000, hybrid: 120000, office: null } } }); }, 20); } }) },
+  storage: { sync: { get: async (d) => d } },
+  action: { onClicked: { addListener: (f) => (click = f) } },
+};
+function render(messages, { shadow, typed = "" } = {}) {
+  const html = `<div class="msg-convo-wrapper"><ul>${messages.map(([who, text, extra = ""]) => `<li>
+    <div class="msg-s-event-listitem ${who === "me" ? "" : "msg-s-event-listitem--other"}">
+    <span class="msg-s-message-group__name">${who === "me" ? "Me Myself" : who}</span>
+    <p class="msg-s-event-listitem__body">${text}</p>${extra}</div></li>`).join("")}</ul>
+    <form><div class="msg-form__contenteditable" contenteditable="true" role="textbox" aria-label="Write a message…"><p>${typed || "<br>"}</p></div></form></div>`;
+  const slot = document.createElement("div"); slot.id = "slot";
+  document.getElementById("slot").replaceWith(slot);
+  const root = shadow ? slot.attachShadow({ mode: "open" }) : slot;
+  root.innerHTML = html;
+  window.box = root.querySelector("[contenteditable]");
+  window.inputs = 0; box.addEventListener("input", () => window.inputs++);
+  window.submitted = false; root.querySelector("form").addEventListener("submit", () => (window.submitted = true));
+}
+async function go() {
+  await click({ id: 1, url: "https://www.linkedin.com/messaging/" });
+  const p = document.getElementById("recruiter-reply-panel")?.shadowRoot;
+  return { box: box.innerText.trim(), panel: p?.querySelector(".box").innerText.replace(/\n+/g, " | "), sent: window.sent?.transcript, inputs, submitted };
+}
+</script>
+<script src="/extension/rules.js"></script><script src="/extension/page.js"></script><script src="/extension/background.js"></script>

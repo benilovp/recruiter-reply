@@ -1,0 +1,8 @@
+{
+  "currency": "EUR",
+  "minSalary": {
+    "remote": 100000,
+    "hybrid": 120000,
+    "office": null
+  }
+}
