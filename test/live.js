@@ -1,5 +1,5 @@
 // Runs made-up recruiter messages through real Claude Code. Uses your plan, so it isn't part of the normal tests.
-// Usage: node test/live.js <path to claude.exe>
+// Usage: node test/live.js <path to Claude Code>
 const path = require("path");
 const { extract } = require("../host/host.js");
 require("../extension/rules.js");

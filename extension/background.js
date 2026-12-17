@@ -21,7 +21,7 @@ function askClaude(transcript) {
       port.disconnect();
     });
     port.onDisconnect.addListener(() =>
-      resolve({ error: `Couldn't reach the local script (${chrome.runtime.lastError?.message || "it closed early"}). Run install.ps1 again.` })
+      resolve({ error: `Couldn't reach the local script (${chrome.runtime.lastError?.message || "it closed early"}). Run the installer again.` })
     );
     port.postMessage({ transcript });
   });

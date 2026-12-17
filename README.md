@@ -16,12 +16,14 @@ Click the icon and this appears in the text box:
 
 ## Install
 
-You need Windows, Node.js and [Claude Code](https://claude.com/claude-code), signed in.
+You need Windows or macOS, Node.js and [Claude Code](https://claude.com/claude-code), signed in.
 
 1. Clone or download this repo.
 2. Copy `criteria.example.json` to `criteria.json` and set your currency and minimum salaries. `null` means never consider it.
-3. In the repo folder, run `powershell -ExecutionPolicy Bypass -File .\install.ps1`.
+3. In the repo folder, run the installer:
+   - Windows: `powershell -ExecutionPolicy Bypass -File .\install.ps1`
+   - Mac: `bash install.sh`
 4. Open `chrome://extensions` and turn on **Developer mode**.
-5. Click **Load unpacked** and select the `RecruiterReply\extension` folder in your user folder.
+5. Click **Load unpacked** and select the `RecruiterReply/extension` folder in your home folder.
 
-Open a LinkedIn conversation and click the icon or press **Alt+R**. To change the wording, right-click the icon and choose **Options**.
+Open a LinkedIn conversation and click the icon or press **Alt+R** (**Option+R** on a Mac). To change the wording, right-click the icon and choose **Options**.
