@@ -2,12 +2,12 @@
 // Claude never writes reply text; everything sent comes from the templates here.
 (function (root) {
   const DEFAULTS = {
-    askTemplate: "{greeting} {thanks} Before we set up a call, could you please share {missing}?",
-    chatTemplate: "{greeting} {thanks} This sounds interesting and I'd be happy to chat. When would suit you?",
+    askTemplate: "{greeting}\n\n{thanks} Before we set up a call, could you please share {missing}?",
+    chatTemplate: "{greeting}\n\n{thanks} This sounds interesting and I'd be happy to chat. When would suit you?",
     declineOfficeTemplate:
-      "{greeting} {thanks} I'm not considering fully office-based roles at the moment, so this one isn't for me, but please keep me in mind for remote or hybrid roles.",
+      "{greeting}\n\n{thanks} I'm not considering fully office-based roles at the moment, so this one isn't for me, but please keep me in mind for remote or hybrid roles.",
     declineSalaryTemplate:
-      "{greeting} {thanks} Unfortunately the salary is below what I'm looking for, so this one isn't for me, but please keep me in mind for future roles.",
+      "{greeting}\n\n{thanks} Unfortunately the salary is below what I'm looking for, so this one isn't for me, but please keep me in mind for future roles.",
   };
 
   const joinList = (items) =>
@@ -43,7 +43,7 @@
     const fill = (template, missing) => {
       const values = {
         greeting: name ? `Hi ${name},` : "Hi,",
-        thanks: context.iHaveReplied ? "thanks for getting back to me." : "thanks for reaching out!",
+        thanks: context.iHaveReplied ? "Thanks for getting back to me." : "Thanks for reaching out!",
         missing: joinList(missing || []),
       };
       return template.replace(/\{(greeting|thanks|missing)\}/g, (_, key) => values[key]);

@@ -43,10 +43,10 @@ test("office is allowed if given a minimum", () => {
 test("draft wording", () => {
   assert.equal(
     run({ ...none, days_in_office: null }).draft,
-    "Hi Sarah, Thanks for reaching out! Before we set up a call, could you please share the salary range and how many days a week are in the office?".replace("Thanks", "thanks")
+    "Hi Sarah,\n\nThanks for reaching out! Before we set up a call, could you please share the salary range and how many days a week are in the office?"
   );
-  assert.match(run(none, {}, { ...ctx, iHaveReplied: true }).draft, /^Hi Sarah, thanks for getting back to me\./);
-  assert.match(run({}, {}, {}).draft, /^Hi, thanks for reaching out!/);
+  assert.match(run(none, {}, { ...ctx, iHaveReplied: true }).draft, /^Hi Sarah,\n\nThanks for getting back to me\./);
+  assert.match(run({}, {}, {}).draft, /^Hi,\n\nThanks for reaching out!/);
 });
 test("first names", () => {
   assert.equal(firstName("Aoífe O'Neill"), "Aoífe");

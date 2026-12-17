@@ -101,7 +101,7 @@
         border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
       strong { display: block; margin-right: 24px; }
       p { margin: 6px 0 0; overflow-wrap: anywhere; }
-      .draft { padding: 8px; background: #f3f5f7; border-radius: 4px; }
+      .draft { white-space: pre-wrap; padding: 8px; background: #f3f5f7; border-radius: 4px; }
       button { font: inherit; cursor: pointer; }
       .copy { margin-top: 10px; padding: 4px 12px; }
       .close { position: absolute; top: 8px; right: 8px; border: 0; background: none; padding: 2px 8px; }`;
