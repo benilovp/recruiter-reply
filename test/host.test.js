@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { spawn } = require("child_process");
+const callHost = require("./call-host.js");
 
 // Run a copy of the host whose config points at the fake Claude.
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "recruiter-host-"));
@@ -15,24 +15,7 @@ test.beforeEach(() => fs.writeFileSync(criteriaFile, JSON.stringify(example)));
 const fake = { claude: process.execPath, claudeArgs: [path.join(__dirname, "fake-claude.js")] };
 test.after(() => fs.rmSync(dir, { recursive: true }));
 
-function call(message) {
-  return new Promise((resolve) => {
-    const child = spawn(process.execPath, [path.join(dir, "host.js")]);
-    const chunks = [];
-    child.stdout.on("data", (d) => chunks.push(d));
-    child.on("close", () => {
-      const out = Buffer.concat(chunks);
-      assert.equal(out.readUInt32LE(0), out.length - 4);
-      resolve(JSON.parse(out.subarray(4)));
-    });
-    const body = Buffer.from(JSON.stringify(message));
-    const header = Buffer.alloc(4);
-    header.writeUInt32LE(body.length);
-    // Split mid-message: Chrome doesn't promise one chunk. stdin stays open, as it does in Chrome.
-    child.stdin.write(Buffer.concat([header, body.subarray(0, 5)]));
-    setTimeout(() => child.stdin.write(body.subarray(5)), 50);
-  });
-}
+const call = (message) => callHost(message, process.execPath, [path.join(dir, "host.js")]);
 
 test("passes the conversation through with tools off", async () => {
   config(fake);
